@@ -42,7 +42,7 @@ La construcción gráfica es la siguiente: **`by { cdiezgil }`**
 
 Cada elemento tiene una jerarquía tipográfica estricta:
 - **La palabra "by"**: Tipografía *Geist Light*, color Gris Técnico (`#E5E5E5`). Aporta sutileza y no resta protagonismo al nombre.
-- **Los corchetes `{ }`**: Tipografía *Geist Regular*, color Oro (`#FFD700`). Son el símbolo de código que enmarca tu firma y el único elemento de acento. Debe existir un espacio en blanco entre los corchetes y el nombre.
+- **Los corchetes `{ }`**: Tipografía *Geist Regular*, color Oro (`#C9A227`). Son el símbolo de código que enmarca tu firma y el único elemento de acento. Debe existir un espacio en blanco entre los corchetes y el nombre.
 - **El nombre "cdiezgil"**: Tipografía *Geist Bold*, color Blanco puro (`#FFFFFF`) al aplicarse sobre fondos Azul Marino Oscuro. Es el núcleo de la firma y destaca por su solidez.
 
 ### 3.2 Aplicación del Logotipo
@@ -61,9 +61,18 @@ Para lograr una cohesión absoluta en todo tu ecosistema, **todos los proyectos 
 Es el lienzo universal de todos tus proyectos. Sustituye al negro para dar un toque técnico, de confianza y de máxima elegancia visual que no cansa a la vista al leer datos.
 - **HEX:** `#0A1122`
 
-#### Oro cdiezgil (Gold)
-El color de acento, la victoria y el éxito. Al aplicarlo transversalmente, estandarizamos las llamadas a la acción (CTAs). Si un usuario de GalopApp pasa a usar tu herramienta de Onzia y ve un botón Oro, sabrá instintivamente que esa es la acción principal.
-- **HEX:** `#FFD700`
+#### Oro viejo (Old Gold)
+El color de acento. Marca **la acción, y solo la acción**: si un usuario de GalopApp pasa a Onzia y ve oro, sabe que ahí se pulsa.
+- **HEX:** `#C9A227`
+
+Antes fue `#FFD700`, que era la palabra clave `gold` de CSS: un valor que viene de fábrica, no una elección. Además es amarillo al 100% de saturación —el de las señales de peligro— y sobre el navy marcaba 13,4:1 de contraste, más que el propio texto blanco, de modo que todo lo que tocaba gritaba. `#C9A227` baja a 7,8:1, que sigue pasando AAA con holgura.
+
+> **Regla del acento único:** el oro no se usa para cifras, titulares, bordes, insignias ni etiquetas. Los datos van en blanco roto con numeración tabular. Esto no es gusto: probado sobre la landing, un oro apagado a 46 px queda soso, y las mismas cifras en blanco ganan. Un acento apagado no aguanta tamaño de display, luego el acento no debe estar en tamaño de display.
+
+#### El segundo color lo pone el dominio
+Ningún proyecto del ecosistema inventa su paleta categórica: **la saca de sus propios datos**. En GalopApp son las capas del caballo —castaño, alazán, tordo, ruano—, tierras cálidas y grises apagados que armonizan con el oro viejo en vez de pelearse con él. En Onzia serían los colores de las equipaciones. La regla viaja entre proyectos; la paleta concreta, no.
+
+Es lo que hace que el ecosistema no se pueda copiar: exige tener los datos.
 
 #### Gris Técnico
 El color de soporte para fondos neutros y texturas, permitiendo que la interfaz respire.
@@ -73,15 +82,25 @@ El color de soporte para fondos neutros y texturas, permitiendo que la interfaz 
 
 ---
 
-## 5. Tipografía: El Estándar Geist
+## 5. Tipografía: Geist para la máquina, Literata para leer
 
-La información y los números son el núcleo de todo lo que construye *cdiezgil*. Por ello, **Geist** se establece como la **única tipografía permitida** en todo el ecosistema, sin excepciones. 
+Dos caras, con los papeles repartidos: **Geist es la voz de la máquina y Literata la de la lectura.**
 
-- **Geist Light (300):** Para tablas de datos masivos, estadísticas, dashboards (Onzia, GalopApp) y el cuerpo de texto de los artículos en tu blog personal.
-- **Geist Regular (400):** Interfaz general, barras de navegación y textos secundarios.
-- **Geist Bold (700):** Títulos de artículos, llamadas a la acción (botones), nombres de nuevas herramientas y cabeceras H1.
+### 5.1 Geist — interfaz y datos
+Donde hay números, controles o navegación. Es lo que hace que las columnas cuadren al milímetro y que las librerías UI se compartan entre proyectos.
 
-Usar Geist de manera transversal asegura que tu código y librerías UI puedan compartirse al 100% entre proyectos, garantizando una alineación tabular perfecta (los números en columnas cuadran al milímetro) y una estética siempre limpia.
+- **Geist Light (300):** tablas de datos, estadísticas, dashboards.
+- **Geist Regular (400):** interfaz general, navegación, textos secundarios.
+- **Geist Bold (700):** cabeceras de producto, botones, nombres de herramientas.
+
+Siempre con numeración tabular (`font-variant-numeric: tabular-nums`) allí donde haya cifras en columna.
+
+### 5.2 Literata — texto largo
+El cuerpo de los artículos, en el blog de GalopApp y en el personal. **Geist deja de ser la única permitida** porque leer mil palabras no es lo mismo que leer un dashboard, y usar la misma voz para ambas cosas hace que un artículo suene a panel de control.
+
+Literata está diseñada para leer en pantalla y tiene tinta suficiente para aguantar sobre el navy. Eso último no es un detalle: **sobre fondo oscuro una serif de alto contraste pierde los trazos finos**, porque el texto claro sobre oscuro se adelgaza ópticamente. La serif editorial elegante de revista es justo la equivocada aquí.
+
+Línea de menos de 80 caracteres, y algo más de interlínea que en una sans.
 
 ---
 
@@ -101,9 +120,24 @@ Cada vez que *cdiezgil* empiece a codificar un nuevo proyecto (como la herramien
 
 - **Sistema de Cuadrícula (8pt Grid):** Todos los componentes, márgenes y separaciones deben ser siempre múltiplos de 8 (8, 16, 24, 32...).
 - **Sistema de Botones:** 
-  - **Primario:** Fondo Oro sólido (`#FFD700`) con texto *Geist Bold* en Azul Marino Oscuro.
+  - **Primario:** Fondo Oro viejo sólido (`#C9A227`) con texto *Geist Bold* en Azul Marino Oscuro. Uno por pantalla.
   - **Secundario:** *Ghost buttons*, con contorno fino transparente, sin competir con el Oro.
 - **Iconografía Lineal:** Iconos técnicos, de trazo fino y uniforme (1.5px - 2px), estilo *wireframe*. Evitar estilos rellenos o redondeados ("cartoon"); todo debe parecer dibujado por un ingeniero de datos.
+
+---
+
+## 8. Ornamento: el motivo de código firma, no decora
+
+La identidad es el **Sello de Código** (§3), y su sintaxis —las llaves `{ }`, las barras `//`— es lo que distingue al ecosistema. Precisamente por eso no puede estar en todas partes: **un motivo que aparece cuarenta veces por página deja de firmar nada.**
+
+- **Las llaves y las barras aparecen una vez por superficie**, en el sello del pie. En ningún otro sitio: ni en etiquetas, ni en insignias, ni como separador de metadatos.
+- **Las versalitas espaciadas sobre un titular se eliminan.** Una etiqueta encima de una cabecera solo se queda si dice algo que la cabecera no dice ya. `COBERTURA` sobre «El turf español, entero» no aporta nada.
+- **Frase normal, no Título De Palabras Capitalizadas.** Mayúscula al principio y en los nombres propios.
+- **Las flechas dicen a dónde, o no están.** `↗` significa que sales del sitio y se queda. Una flecha pegada a un enlace que baja dentro de la misma página es decoración: eso ya lo cuenta el clic.
+- **Los marcadores numerados (`01 / 02 / 03`) solo si el contenido es de verdad una secuencia.** Datos → Modelo → Análisis lo es, y ahí se quedan. Tres ventajas en paralelo no lo son.
+- **Nada de acentuar una sola palabra del titular en otro color.** Si la frase necesita énfasis, es que está mal escrita.
+
+El riesgo de esta sección es real y conviene enunciarlo: quitado el ornamento, una interfaz oscura con un acento se parece a cualquier otra. **El carácter tiene que venir de otro sitio**, y en este ecosistema viene de los datos (§4, el segundo color) y de la tipografía de lectura (§5.2). Si se quita el ruido sin poner eso, se cambia recargado por anónimo, que no es mejor.
 
 ---
 

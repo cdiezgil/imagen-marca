@@ -21,8 +21,8 @@ const config: Config = {
           light: "#1A2235", // Variante ligeramente más clara para fondos de tarjetas en dark mode
         },
         gold: {
-          DEFAULT: "#FFD700",
-          dark: "#E6C200", // Para estados hover de botones
+          DEFAULT: "#C9A227",
+          dark: "#B08E1F", // Para estados hover de botones
         },
         technical: {
           DEFAULT: "#E5E5E5",

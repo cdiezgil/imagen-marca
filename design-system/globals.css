@@ -8,7 +8,7 @@
     --background: #FFFFFF;
     --foreground: #0A1122; /* Dark Navy para texto */
     
-    --primary: #FFD700;
+    --primary: #C9A227;
     --primary-foreground: #0A1122; /* Texto sobre botones Oro siempre Dark Navy */
     
     /* Texturas - MODO CLARO */
@@ -30,7 +30,7 @@
     --background: #0A1122;
     --foreground: #FFFFFF;
     
-    --primary: #FFD700;
+    --primary: #C9A227;
     --primary-foreground: #0A1122; /* Texto sobre Oro sigue siendo Navy por accesibilidad */
     
     /* Texturas - MODO OSCURO */

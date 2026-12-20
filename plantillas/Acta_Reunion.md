@@ -19,7 +19,7 @@
 
 ## 3. Notas y Puntos Discutidos
 - **Rendimiento:** Se ha detectado un cuello de botella en las consultas de cuotas hípicas en tiempo real. Se requiere optimizar el índice de la tabla `odds_history`.
-- **Diseño de Interfaz:** Se ha acordado que el texto sobre botones Oro (`#FFD700`) irá siempre en Azul Marino Oscuro (`#0A1122`) para garantizar accesibilidad AAA, tal y como marca el manual de diseño.
+- **Diseño de Interfaz:** Se ha acordado que el texto sobre botones Oro (`#C9A227`) irá siempre en Azul Marino Oscuro (`#0A1122`) para garantizar accesibilidad AAA, tal y como marca el manual de diseño.
 
 ## 4. Decisiones Tomadas
 - [x] **Aprobado:** Migrar el servicio de notificaciones a un servidor independiente.

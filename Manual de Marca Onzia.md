@@ -23,7 +23,7 @@ Para diferenciar el proyecto de GalopApp y reflejar su naturaleza puramente anal
 ### 2.2 Tratamiento del Color (Acento Deportivo)
 Aunque la herramienta utiliza la paleta universal al 100%:
 - **Fondo General:** Azul Marino Oscuro (`#0A1122`). Da un aspecto técnico y "modo oscuro" que descansa la vista frente a las tradicionales webs verdes de fútbol.
-- **Llamadas a la Acción Principales (Fichar, Alinear, Vender):** Botones en Oro (`#FFD700`).
+- **Llamadas a la Acción Principales (Fichar, Alinear, Vender):** Botones en Oro (`#C9A227`).
 - **Estados de Rendimiento (Indicadores Visuales):** En estadísticas deportivas, a veces se requieren colores semánticos. 
   - *Jugador en racha / Subida de valor:* Verde esmeralda (ajustado en luminosidad para que contraste con el Azul Marino).
   - *Lesionado / Bajada de valor:* Rojo coral (sofisticado, no puro).

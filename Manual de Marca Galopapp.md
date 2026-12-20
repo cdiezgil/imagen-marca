@@ -80,7 +80,26 @@ La consistencia es clave para construir autoridad. El logotipo de GalopApp cuent
     
 - **Versión Negativa:** Isotipo y texto en **Blanco puro**. Se aplica exclusivamente sobre fondos de Azul Marino Oscuro o sobre la textura de metal cepillado oscuro, logrando un contraste elegante y una legibilidad perfecta.
     
+- **Versión Dorada (Isotipo):** Isotipo en **Oro GalopApp (#C9A227)**. Versión oficial aprobada para contextos premium sobre fondos Azul Marino Oscuro (sidebar, header, navegación móvil). Mantiene las mismas proporciones que la versión principal, con el color de acento aplicado al símbolo para elevar la percepción de exclusividad.
+    
 - **Símbolo Aislado (Isotipo):** El conjunto de caballo y jinete puede usarse sin la marca denominativa únicamente en espacios donde el logotipo completo resulte ilegible, como avatares de redes sociales, el _favicon_ de la web, o como elemento sutil en merchandising (ej. bordado en la chaqueta técnica). Por su proporción apaisada, en soportes cuadrados o circulares debe centrarse ópticamente y respetar el área de respeto en los cuatro lados, nunca ampliarse hasta tocar los bordes del marco.
+
+---
+
+### 2.3.1 Excepción Aprobada: Lockup Horizontal
+
+El **lockup horizontal** (símbolo a la izquierda del wordmark) es una excepción aprobada para navegación móvil y componentes espacialmente restringidos.
+
+**Justificación:** En pantallas móviles y menús desplegables, el lockup horizontal optimiza el uso del espacio vertical mientras mantiene la legibilidad de la marca. Esta composición NO debe usarse en contextos de marca principales (portadas, documentos impresos, hero sections).
+
+**Restricciones de uso:**
+
+- **Componentes permitidos:** `MobileDrawer.tsx`, sidebar móvil, menús de navegación con ancho limitado (< 280px).
+- **Tamaño mínimo:** 32px para el isotipo (cumplido en implementación actual).
+- **Colores:** Isotipo en dorado (#C9A227) + wordmark en blanco (#FFFFFF) sobre fondo navy (#0A1122). Ninguna otra combinación de colores está aprobada para el lockup horizontal.
+- **No aplicar a:** Navegación de escritorio (sidebar usa solo isotipo), portadas, documentos impresos, hero sections.
+
+> **Nota de mantenimiento:** Esta excepción se audita periódicamente en la auditoría de marca (#105). Cualquier extensión requiere aprobación explícita del dueño del producto y actualización de este documento.
     
 
 ### 2.4 Usos Incorrectos (Lo que nunca se debe hacer)
@@ -127,7 +146,7 @@ Representa la victoria, el primer lugar, el prestigio y la riqueza. No es un ama
 
 |**Sistema**|**Valor**|
 |---|---|
-|**HEX**|`#FFD700`|
+|**HEX**|`#C9A227`|
 |**RGB**|255, 215, 0|
 |**CMYK**|0, 16, 100, 0|
 |**Pantone**|116 C|
@@ -170,6 +189,75 @@ Para asegurar el equilibrio visual en la interfaz de la app y en las piezas de c
 > **Nota de Accesibilidad UI:** El texto en color Blanco o Gris Técnico sobre fondo Azul Marino cumple con los estándares de contraste AAA. El texto sobre botones Oro debe ir _siempre_ en Azul Marino Oscuro, nunca en blanco, para garantizar su legibilidad.
 
 ---
+
+### 3.3 Excepción Documentada: Sedas de Jockeys
+
+Las **sedas de jockeys** (chaquetillas de los propietarios) constituyen la única excepción explícita a la paleta de colores oficial de GalopApp.
+
+**Justificación Funcional:** Las sedas son datos del dominio que deben replicar fielmente los colores reales de las chaquetillas utilizadas en las carreras. Alterar estos colores para encajarlos en la paleta de marca comprometería la precisión analítica que define a GalopApp.
+
+**Alcance de la Excepción:**
+
+- **Componente afectado:** `frontend_web/src/components/ui/Silk.tsx`
+- **Paletas permitidas:** Las 12 paletas determinísticas usadas para numerar sedas (1-12)
+  - `#E63946`, `#1D3557`, `#2A9D8F`, `#F4A261`
+  - `#264653`, `#9D4EDD`, `#FFD60A`, `#06A77D`
+  - `#D62828`, `#0353A4`, `#E29578`, `#52B788`
+- **Aplicación limitada:** Representaciones visuales de chaquetillas y badges de numeración de caballos en carreras.
+
+**Restricciones de Uso:**
+
+1. **No usar estos colores fuera de contextos de sedas:** Los colores de las paletas no deben aplicarse a otros elementos de la UI (botones, textos, iconos, fondos).
+2. **Isolación semántica:** Cualquier uso de estos hexadecimales debe estar claramente vinculado a la representación de chaquetillas o numeración de caballos.
+3. **Documentación obligatoria:** Si en el futuro se añaden nuevas paletas o representaciones de sedas, deben documentarse en este apartado del manual.
+
+> **Nota de mantenimiento:** Esta excepción se audita periódicamente en la auditoría de marca (#105). Cualquier extensión requiere aprobación explícita del dueño del producto y actualización de este documento.
+
+---
+
+### 3.4 Extensiones de Paleta (Uso Funcional)
+
+Para garantizar la accesibilidad y legibilidad en interfaces densas de datos, GalopApp define extensiones funcionales a la paleta principal. Estas extensiones están documentadas en `frontend_web/src/index.css` y se aplican automáticamente a través de tokens CSS.
+
+#### Escala Navy Extendida
+
+Para crear jerarquía visual en secciones oscuras y modales, definimos una escala de tonos navy derivados del Azul Marino Oscuro principal:
+
+|**Token**|**HEX**|**Uso Principal**|
+|---|---|---|
+|`--color-navy`|#0A1122|Navy principal (paleta oficial)|
+|`--color-navy-800`|#111D35|Variantes de acento oscuro|
+|`--color-navy-700`|#162040|Fondos de tarjetas admin|
+|`--color-navy-600`|#1A2744|Bordes y separadores en modo oscuro|
+|`--color-navy-500`|#2A3040|Elementos terciarios en fondos navy|
+
+#### Escala Gold Extendida
+
+Para estados de interacción y badges con opacidad variable:
+
+|**Token**|**HEX**|**Uso Principal**|
+|---|---|---|
+|`--color-gold`|#C9A227|Oro principal (paleta oficial)|
+|`--color-gold-dark`|#B08E1F|Oro oscuro para texto sobre fondos claros|
+|`--color-gold-tint`|rgba(255, 215, 0, 0.10)|Oro con opacidad para fondos y decoraciones|
+
+#### Paleta Neutra Extendida
+
+El Gris Técnico (`#E5E5E5`) define el neutro oficial, pero para garantizar legibilidad AAA en contextos de texto y fondos, extendemos con una escala neutra:
+
+|**Token**|**HEX**|**Uso Principal**|
+|---|---|---|
+|`--color-gray-tech`|#E5E5E5|Gris técnico oficial (bordes, fondos)|
+|`--color-off-white`|#FAFAFA|Fondos muy claros (cards, contenedores)|
+|`--color-gray-100`|#F5F5F5|Fondos de inputs y secundarios|
+|`--color-gray-200`|#EEEEEE|Bordes muy sutiles y separadores|
+|`--color-gray-400`|#9CA3AF|Texto secundario y placeholders|
+|`--color-gray-500`|#6B7280|Texto deshabilitado y muted foreground|
+|`--color-gray-700`|#374151|Texto oscuro sobre fondos claros|
+
+> **Nota de aplicación:** Estos colores NO deben usarse como colores primarios de marca. El 60-30-10 sigue aplicándose a la paleta principal (#0A1122, #C9A227, #E5E5E5). Las extensiones son soporte técnico para legibilidad y accesibilidad.
+
+---
 ## 4. Tipografía
 
 
@@ -205,7 +293,7 @@ Para garantizar la consistencia en todos nuestros puntos de contacto digitales y
 |**H1 (Títulos Principales)**|Geist **Bold**|Cabeceras principales de la App, nombres de caballos VIP en fichas destacadas, portadas de documentos. (Recomendado en Azul Marino o Blanco según fondo).|
 |**H2 (Subtítulos)**|Geist **Regular** / **Bold**|Títulos de secciones internas, separación de bloques de estadísticas o módulos de pronóstico.|
 |**Body (Datos y Texto)**|Geist **Light**|El núcleo de la app: tablas de tiempos, cuotas, pesos, historiales de carreras y textos descriptivos. Mantiene la interfaz limpia y no satura la vista.|
-|**Labels & CTAs (Botones)**|Geist **Bold**|Botones de conversión principal (ej. "Ver Pronóstico"). Se aplica en Azul Marino sobre bloques sólidos en color Oro (#FFD700) para un contraste y llamada a la acción inmediatos.|
+|**Labels & CTAs (Botones)**|Geist **Bold**|Botones de conversión principal (ej. "Ver Pronóstico"). Se aplica en Azul Marino sobre bloques sólidos en color Oro (#C9A227) para un contraste y llamada a la acción inmediatos.|
 
 > **Nota de Diseño:** Nunca se deben utilizar tipografías alternativas, cursivas excesivas o fuentes decorativas ("serif" tradicionales). La sofisticación de GalopApp reside en su minimalismo técnico y su extrema funcionalidad.
 
@@ -238,7 +326,7 @@ Esta es nuestra textura de mayor estatus. Evoca la solidez de una cámara acoraz
 
 - **Casos de uso (Exclusividad VIP):** Se reserva estrictamente para elevar la percepción de valor de elementos clave dentro de la interfaz. Se aplica como fondo en las **Hero Sections** (cabeceras principales de la app) y en las **Fichas de Caballos VIP** o carreras de máxima categoría (ej. Grandes Premios).
     
-- **Regla de Aplicación:** Al utilizar el metal cepillado oscuro como fondo, la tipografía y los datos que descansan sobre él deben ir siempre en Blanco puro o en Oro (`#FFD700`) para generar un contraste dramático e impecable. Jamás debe usarse para pantallas de listados de datos masivos, ya que restaría impacto a los momentos verdaderamente importantes.
+- **Regla de Aplicación:** Al utilizar el metal cepillado oscuro como fondo, la tipografía y los datos que descansan sobre él deben ir siempre en Blanco puro o en Oro (`#C9A227`) para generar un contraste dramático e impecable. Jamás debe usarse para pantallas de listados de datos masivos, ya que restaría impacto a los momentos verdaderamente importantes.
 
 ---
 ## 6. Aplicaciones Físicas
@@ -253,7 +341,7 @@ La tarjeta de presentación de un directivo de GalopApp debe sentirse en la mano
     
 - **Reverso (Ingeniería de Datos):** Fondo en color blanco roto o hueso de alto gramaje (mínimo 350g). Como elemento de diseño sutil, el fondo se cubre completamente con nuestra **Textura 2: Trama de Puntos** en un Gris Técnico muy tenue (`#E5E5E5`), evocando un plano de arquitectura de datos.
     
-- **Composición Tipográfica:** El nombre del directivo se compone en Geist **Bold** (Azul Marino Oscuro). Inmediatamente debajo, una finísima línea divisoria en color Oro (`#FFD700`) separa el nombre de los datos de contacto (cargo, teléfono, email), los cuales se aplican en Geist **Light** para una legibilidad quirúrgica.
+- **Composición Tipográfica:** El nombre del directivo se compone en Geist **Bold** (Azul Marino Oscuro). Inmediatamente debajo, una finísima línea divisoria en color Oro (`#C9A227`) separa el nombre de los datos de contacto (cargo, teléfono, email), los cuales se aplican en Geist **Light** para una legibilidad quirúrgica.
     
 
 ### 6.2 Merchandising VIP (Regalos de Alto Valor)
@@ -303,7 +391,7 @@ Nuestros botones no son meros enlaces; son los gatillos para la toma de decision
     
     - Se construyen como bloques sólidos con esquinas sutilmente redondeadas (radio de 4px a 8px máximo para mantener la seriedad institucional).
         
-    - **Color:** Fondo Oro (`#FFD700`) irrenunciable.
+    - **Color:** Fondo Oro (`#C9A227`) irrenunciable.
         
     - **Tipografía:** Geist **Bold** en Azul Marino Oscuro, perfectamente centrada.
         

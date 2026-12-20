@@ -6,7 +6,7 @@ Como no es posible inyectar archivos directamente en tu Google Drive por segurid
 Ve a `Formato > Tema` (o editar maestro en Slides) y modifica la paleta de colores personalizada con los valores HEX del manual:
 
 - **Énfasis 1 (Color Principal):** Azul Marino Oscuro `#0A1122` (Usado para textos principales, líneas y formas sólidas).
-- **Énfasis 2 (Color Secundario):** Oro `#FFD700` (Usado para resaltar palabras, botones o iconos).
+- **Énfasis 2 (Color Secundario):** Oro `#C9A227` (Usado para resaltar palabras, botones o iconos).
 - **Énfasis 3 (Gris de soporte):** Gris Técnico `#E5E5E5` (Usado para fondos de diapositiva o tablas).
 - **Fondo:** Blanco `#FFFFFF` (Para máxima legibilidad en documentos de texto).
 - **Texto y fondo 1:** Azul Marino Oscuro `#0A1122` (Sustituto del negro estándar de Google).
@@ -32,7 +32,7 @@ En `Diapositiva > Editar tema`, configura las 4 diapositivas maestras clave:
    - Título principal: Geist Bold, Blanco. Subtítulo en Gris Técnico.
 
 2. **Diapositiva de Separador de Sección:**
-   - Fondo: Oro `#FFD700`.
+   - Fondo: Oro `#C9A227`.
    - Texto del título de sección: Azul Marino `#0A1122`, alineado a la izquierda.
 
 3. **Diapositiva de Contenido Estándar (Datos/Texto):**
