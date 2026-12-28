@@ -88,16 +88,16 @@ La consistencia es clave para construir autoridad. El logotipo de GalopApp cuent
 
 ### 2.3.1 Excepción Aprobada: Lockup Horizontal
 
-El **lockup horizontal** (símbolo a la izquierda del wordmark) es una excepción aprobada para navegación móvil y componentes espacialmente restringidos.
+El **lockup horizontal** (símbolo a la izquierda del wordmark) es una excepción aprobada para la navegación, en móvil y en escritorio, y para componentes espacialmente restringidos.
 
-**Justificación:** En pantallas móviles y menús desplegables, el lockup horizontal optimiza el uso del espacio vertical mientras mantiene la legibilidad de la marca. Esta composición NO debe usarse en contextos de marca principales (portadas, documentos impresos, hero sections).
+**Justificación:** En pantallas móviles, menús desplegables y el menú lateral de escritorio, el lockup horizontal optimiza el uso del espacio vertical mientras mantiene la legibilidad de la marca. Esta composición NO debe usarse en contextos de marca principales (portadas, documentos impresos, hero sections).
 
 **Restricciones de uso:**
 
-- **Componentes permitidos:** `MobileDrawer.tsx`, sidebar móvil, menús de navegación con ancho limitado (< 280px).
+- **Componentes permitidos:** `MobileDrawer.tsx`, `Sidebar.tsx` (móvil y escritorio) y menús de navegación con ancho limitado (< 280px).
 - **Tamaño mínimo:** 32px para el isotipo (cumplido en implementación actual).
 - **Colores:** Isotipo en dorado (#C9A227) + wordmark en blanco (#FFFFFF) sobre fondo navy (#0A1122). Ninguna otra combinación de colores está aprobada para el lockup horizontal.
-- **No aplicar a:** Navegación de escritorio (sidebar usa solo isotipo), portadas, documentos impresos, hero sections.
+- **No aplicar a:** Portadas, documentos impresos, hero sections.
 
 > **Nota de mantenimiento:** Esta excepción se audita periódicamente en la auditoría de marca (#105). Cualquier extensión requiere aprobación explícita del dueño del producto y actualización de este documento.
     
@@ -147,9 +147,9 @@ Representa la victoria, el primer lugar, el prestigio y la riqueza. No es un ama
 |**Sistema**|**Valor**|
 |---|---|
 |**HEX**|`#C9A227`|
-|**RGB**|255, 215, 0|
-|**CMYK**|0, 16, 100, 0|
-|**Pantone**|116 C|
+|**RGB**|201, 162, 39|
+|**CMYK**|0, 19, 81, 21 _(conversión calculada; ajustar con prueba de imprenta)_|
+|**Pantone**|Pendiente de elegir con muestrario físico|
 
 #### Gris Técnico (Soporte UI)
 
@@ -209,7 +209,7 @@ Para asegurar el equilibrio visual en la interfaz de la app y en las piezas de c
         
 - **10% - Acento y Llamada a la Acción (Oro):**
     
-    - _Aplicación:_ Botones principales de conversión (CTAs como "Ver Pronóstico"), insignias de caballos favoritos, divisores finos premium y animaciones de carga.
+    - _Aplicación:_ Botones principales de conversión (CTAs como "Ver Pronóstico"), uno por pantalla. Ni insignias, ni divisores, ni animaciones de carga: el oro marca la acción y solo la acción (Marca Madre, §4).
         
     - _Objetivo:_ Capturar la atención del "Estratega Ecuestre" de forma instintiva hacia las acciones de mayor valor.
         
@@ -266,8 +266,8 @@ Para estados de interacción y badges con opacidad variable:
 |**Token**|**HEX**|**Uso Principal**|
 |---|---|---|
 |`--color-gold`|#C9A227|Oro principal (paleta oficial)|
-|`--color-gold-dark`|#B08E1F|Oro oscuro para texto sobre fondos claros|
-|`--color-gold-tint`|rgba(255, 215, 0, 0.10)|Oro con opacidad para fondos y decoraciones|
+|`--color-gold-dark`|#B08E1F|Botón Oro al pasar el ratón. No sirve como texto: sobre blanco da 3,1:1|
+|`--color-gold-tint`|rgba(201, 162, 39, 0.10)|Oro translúcido, solo para estados de un elemento de acción|
 
 #### Paleta Neutra Extendida
 
@@ -354,7 +354,7 @@ Esta es nuestra textura de mayor estatus. Evoca la solidez de una cámara acoraz
 
 - **Casos de uso (Exclusividad VIP):** Se reserva estrictamente para elevar la percepción de valor de elementos clave dentro de la interfaz. Se aplica como fondo en las **Hero Sections** (cabeceras principales de la app) y en las **Fichas de Caballos VIP** o carreras de máxima categoría (ej. Grandes Premios).
     
-- **Regla de Aplicación:** Al utilizar el metal cepillado oscuro como fondo, la tipografía y los datos que descansan sobre él deben ir siempre en Blanco puro o en Oro (`#C9A227`) para generar un contraste dramático e impecable. Jamás debe usarse para pantallas de listados de datos masivos, ya que restaría impacto a los momentos verdaderamente importantes.
+- **Regla de Aplicación:** Al utilizar el metal cepillado oscuro como fondo, la tipografía y los datos que descansan sobre él deben ir siempre en Blanco puro para generar un contraste dramático e impecable. Jamás debe usarse para pantallas de listados de datos masivos, ya que restaría impacto a los momentos verdaderamente importantes.
 
 ---
 ## 6. Aplicaciones Físicas

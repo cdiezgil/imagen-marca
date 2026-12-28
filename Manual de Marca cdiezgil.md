@@ -68,6 +68,8 @@ El color de acento. Marca **la acción, y solo la acción**: si un usuario de Ga
 Antes fue `#FFD700`, que era la palabra clave `gold` de CSS: un valor que viene de fábrica, no una elección. Además es amarillo al 100% de saturación —el de las señales de peligro— y sobre el navy marcaba 13,4:1 de contraste, más que el propio texto blanco, de modo que todo lo que tocaba gritaba. `#C9A227` baja a 7,8:1, que sigue pasando AAA con holgura.
 
 > **Regla del acento único:** el oro no se usa para cifras, titulares, bordes, insignias ni etiquetas. Los datos van en el color del texto —crema en oscuro, navy en claro— con numeración tabular. Esto no es gusto: probado sobre la landing, un oro apagado a 46 px queda soso, y las mismas cifras en blanco ganan. Un acento apagado no aguanta tamaño de display, luego el acento no debe estar en tamaño de display.
+>
+> **Excepciones, y no hay más:** el logotipo, las llaves del sello `{ }` y las piezas físicas (estampado, bordado, cinta). Son firma, no contenido: en pantalla van siempre en su sitio fijo y nunca junto a un dato.
 
 #### El segundo color lo pone el dominio
 Ningún proyecto del ecosistema inventa su paleta categórica: **la saca de sus propios datos**. En GalopApp son las capas del caballo —castaño, alazán, tordo, ruano—, tierras cálidas y grises apagados que armonizan con el oro viejo en vez de pelearse con él. En Onzia serían los colores de las equipaciones. La regla viaja entre proyectos; la paleta concreta, no.
