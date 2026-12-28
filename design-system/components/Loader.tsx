@@ -12,7 +12,7 @@ export interface LoaderProps extends React.HTMLAttributes<HTMLDivElement> {
 export function Loader({ text = "Procesando...", className, ...props }: LoaderProps) {
   return (
     <div className={cn("flex flex-col items-center justify-center gap-4", className)} {...props}>
-      <div className="w-full max-w-[200px] h-2 rounded-full overflow-hidden bg-technical dark:bg-navy-light relative">
+      <div className="w-full max-w-[200px] h-2 rounded-full overflow-hidden bg-track relative">
         <div 
           className="absolute inset-0 h-full w-full bg-diagonal animate-shimmer"
           style={{
@@ -22,7 +22,7 @@ export function Loader({ text = "Procesando...", className, ...props }: LoaderPr
         />
       </div>
       {text && (
-        <span className="text-sm font-sans font-light text-navy dark:text-technical">
+        <span className="text-sm font-sans font-light text-foreground">
           {text}
         </span>
       )}

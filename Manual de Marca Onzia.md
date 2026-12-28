@@ -1,7 +1,7 @@
 # Manual de Marca: Onzia
 
 ## 0. Arquitectura de Ecosistema
-> **Nota de Herencia:** **Onzia** (la plataforma de herramientas analíticas para juegos de Fantasy) es un subproyecto del ecosistema **cdiezgil**. Este documento define las reglas específicas para esta herramienta, pero se rige por las normas fundacionales de la Marca Madre: la tipografía Geist, el Grid de 8pt, la paleta de colores (Azul Marino Oscuro, Oro, Gris Técnico) y el ecosistema de texturas. El sello de garantía `by { cdiezgil }` debe estar presente en los footers de la interfaz.
+> **Nota de Herencia:** **Onzia** (la plataforma de herramientas analíticas para juegos de Fantasy) es un subproyecto del ecosistema **cdiezgil**. Este documento define las reglas específicas para esta herramienta, pero se rige por las normas fundacionales de la Marca Madre: las tipografías Geist y Literata, el Grid de 8pt, la paleta de colores (Azul Marino Oscuro, Oro, Gris Técnico) y el ecosistema de texturas. El sello de garantía `by { cdiezgil }` debe estar presente en los footers de la interfaz.
 
 ## 1. Nuestra Marca en el Entorno Fantasy
 El mundo de los juegos de Fantasy suele estar lleno de estridencias visuales, diseños ruidosos tipo casino y excesiva gamificación barata. 
@@ -22,7 +22,7 @@ Para diferenciar el proyecto de GalopApp y reflejar su naturaleza puramente anal
 
 ### 2.2 Tratamiento del Color (Acento Deportivo)
 Aunque la herramienta utiliza la paleta universal al 100%:
-- **Fondo General:** Azul Marino Oscuro (`#0A1122`). Da un aspecto técnico y "modo oscuro" que descansa la vista frente a las tradicionales webs verdes de fútbol.
+- **Fondo General:** Azul Marino Oscuro (`#0A1122`). Da un aspecto técnico y "modo oscuro" que descansa la vista frente a las tradicionales webs verdes de fútbol. **Onzia usa solo el modo oscuro** de la Marca Madre (§4.1), con sus tres niveles de navy.
 - **Llamadas a la Acción Principales (Fichar, Alinear, Vender):** Botones en Oro (`#C9A227`).
 - **Estados de Rendimiento (Indicadores Visuales):** En estadísticas deportivas, a veces se requieren colores semánticos. 
   - *Jugador en racha / Subida de valor:* Verde esmeralda (ajustado en luminosidad para que contraste con el Azul Marino).

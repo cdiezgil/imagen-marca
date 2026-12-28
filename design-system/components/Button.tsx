@@ -19,9 +19,9 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           {
             "bg-primary text-primary-foreground hover:bg-gold-dark active:scale-[0.98]":
               variant === "primary",
-            "border border-navy dark:border-white bg-transparent text-navy dark:text-white hover:bg-technical dark:hover:bg-navy-light":
+            "border border-foreground bg-transparent text-foreground hover:bg-raised":
               variant === "secondary",
-            "bg-transparent text-navy dark:text-white hover:bg-technical dark:hover:bg-navy-light":
+            "bg-transparent text-foreground hover:bg-raised":
               variant === "ghost",
           },
           // Sizes (Based on 8pt Grid)

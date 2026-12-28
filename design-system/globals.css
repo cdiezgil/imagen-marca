@@ -3,54 +3,84 @@
 @tailwind utilities;
 
 @layer base {
+  /* Los dos modos de la marca (Manual cdiezgil, §4.1). Misma estructura, misma
+     letra y mismo oro: solo cambian estos valores. */
   :root {
-    /* MODO CLARO */
-    --background: #FFFFFF;
-    --foreground: #0A1122; /* Dark Navy para texto */
-    
+    /* MODO CLARO: papel marfil, tarjeta blanca, tinta navy */
+    color-scheme: light;
+    --background: #F4F1EA;
+    --surface: #FFFFFF;
+    --raised: #EAE5D9; /* seleccionado, hover */
+    --field: #FBFAF6;
+    --track: #ECE7DB; /* fondo de barras */
+    --border: #DCD5C6;
+    --foreground: #0A1122;
+    --muted: #566074;
+    --bar: #3F5686;
+
+    /* Escala de cinco tramos: más contraste con el fondo = más valor */
+    --scale-1: #D3DCEC;
+    --scale-2: #A9BCE0;
+    --scale-3: #7D95C4;
+    --scale-4: #5A73A6;
+    --scale-5: #2B3D66;
+
+    /* Iguales en los dos modos: el oro es la acción, la navegación es navy */
     --primary: #C9A227;
     --primary-foreground: #0A1122; /* Texto sobre botones Oro siempre Dark Navy */
-    
-    /* Texturas - MODO CLARO */
-    /* Dot grid sutil en gris técnico */
-    --texture-dots: radial-gradient(#CCCCCC 1px, transparent 1px);
-    /* Líneas diagonales sutiles para loaders */
+    --nav: #0A1122;
+    --nav-raised: #1E2C4B;
+    --nav-border: #2F4068;
+    --nav-foreground: #F0EBE0;
+    --nav-muted: #B4BCCB;
+
+    /* Texturas */
+    --texture-dots: radial-gradient(var(--border) 1px, transparent 1px);
     --texture-diagonal: repeating-linear-gradient(
       45deg,
-      #E5E5E5,
-      #E5E5E5 2px,
+      var(--border),
+      var(--border) 2px,
       transparent 2px,
       transparent 8px
     );
-    --texture-metal: linear-gradient(135deg, #E5E5E5 0%, #CCCCCC 100%);
+    /* Metal cepillado: siempre oscuro, porque lleva texto blanco encima */
+    --texture-metal: linear-gradient(135deg, #1A2235 0%, #0A1122 100%);
   }
 
   .dark {
-    /* MODO OSCURO (Default técnico para Onzia / GalopApp) */
+    /* MODO OSCURO: tres azules y texto crema */
+    color-scheme: dark;
     --background: #0A1122;
-    --foreground: #FFFFFF;
-    
-    --primary: #C9A227;
-    --primary-foreground: #0A1122; /* Texto sobre Oro sigue siendo Navy por accesibilidad */
-    
-    /* Texturas - MODO OSCURO */
-    /* Dot grid inverso */
-    --texture-dots: radial-gradient(#1A2235 1px, transparent 1px);
+    --surface: #141F38;
+    --raised: #1E2C4B;
+    --field: #0A1122;
+    --track: #0A1122;
+    --border: #2F4068;
+    --foreground: #F0EBE0;
+    --muted: #B4BCCB;
+    --bar: #A9BCE0;
+
+    --scale-1: #2B3D66;
+    --scale-2: #3F5686;
+    --scale-3: #5A73A6;
+    --scale-4: #7D95C4;
+    --scale-5: #A9BCE0;
+
+    /* Las texturas usan var(--border): se redeclaran para que tomen el valor de aquí */
+    --texture-dots: radial-gradient(var(--border) 1px, transparent 1px);
     --texture-diagonal: repeating-linear-gradient(
       45deg,
-      #1A2235,
-      #1A2235 2px,
+      var(--border),
+      var(--border) 2px,
       transparent 2px,
       transparent 8px
     );
-    /* Metal cepillado oscuro premium */
-    --texture-metal: linear-gradient(135deg, #1A2235 0%, #0A1122 100%);
   }
 }
 
 @layer base {
   * {
-    @apply border-[#E5E5E5] dark:border-[#1A2235];
+    @apply border-border;
   }
   body {
     @apply bg-background text-foreground;

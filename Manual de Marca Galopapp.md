@@ -163,13 +163,41 @@ Utilizado para fondos de pantallas de datos pesados y texturas sutiles (como la 
 
 ---
 
+#### Modo oscuro y modo claro
+
+GalopApp tiene los dos. Fondos, textos, bordes y reglas son los de la Marca Madre (§4.1) y no se repiten aquí. Lo propio de GalopApp es el color que sale de sus datos:
+
+**Capas del caballo.** Colorean el dorsal y la muestra junto al nombre. Son iguales en los dos modos.
+
+|**Capa**|**Fondo**|**Número**|
+|---|---|---|
+|Castaño|`#8A5433`|`#FFFFFF`|
+|Alazán|`#C9854A`|`#0A1122`|
+|Tordo|`#BCC1C8`|`#0A1122`|
+|Negro|`#05070C`|`#F0EBE0`|
+|Ruano|`#B79A95`|`#0A1122`|
+|Desconocida|`--raised`|`--foreground`|
+
+El color nunca va solo: la capa se escribe también con palabras.
+
+**Pedigrí.** Machos y hembras se distinguen por el tono de la casilla. Un ancestro repetido lleva borde de 2px en `--foreground` y su cruce escrito (`4×4`).
+
+|**Casilla**|**Oscuro**|**Claro**|
+|---|---|---|
+|Macho, fondo|`#1A3352`|`#DDE9F4`|
+|Macho, marca de leyenda|`#7FB3E3`|`#2F6FA8`|
+|Hembra, fondo|`#3B2739`|`#F6E3E3`|
+|Hembra, marca de leyenda|`#E39AA6`|`#B0505F`|
+
+---
+
 ### 3.2 Proporción de Uso (Regla 60-30-10)
 
 Para asegurar el equilibrio visual en la interfaz de la app y en las piezas de comunicación, aplicamos la regla de diseño 60-30-10. Esto garantiza que el Oro mantenga su valor y no sature al usuario.
 
 - **60% - Fondos y Espacios en Blanco (Neutros):**
     
-    - _Aplicación:_ Blancos puros o nuestro Gris Técnico (`#E5E5E5`). En el caso de secciones VIP (fichas de caballos estrella o _Hero Sections_), este 60% lo ocupa el Azul Marino Oscuro o la textura de metal cepillado.
+    - _Aplicación:_ El fondo y los paneles del modo activo: marfil y blanco en claro, navy en oscuro (Marca Madre, §4.1). En el caso de secciones VIP (fichas de caballos estrella o _Hero Sections_), este 60% lo ocupa el Azul Marino Oscuro o la textura de metal cepillado.
         
     - _Objetivo:_ Dar aire a la información y estructurar la pantalla.
         
@@ -199,16 +227,16 @@ Las **sedas de jockeys** (chaquetillas de los propietarios) constituyen la únic
 **Alcance de la Excepción:**
 
 - **Componente afectado:** `frontend_web/src/components/ui/Silk.tsx`
-- **Paletas permitidas:** Las 12 paletas determinísticas usadas para numerar sedas (1-12)
+- **Paletas permitidas:** Las 12 paletas determinísticas de sedas (1-12)
   - `#E63946`, `#1D3557`, `#2A9D8F`, `#F4A261`
   - `#264653`, `#9D4EDD`, `#FFD60A`, `#06A77D`
   - `#D62828`, `#0353A4`, `#E29578`, `#52B788`
-- **Aplicación limitada:** Representaciones visuales de chaquetillas y badges de numeración de caballos en carreras.
+- **Aplicación limitada:** Representaciones visuales de chaquetillas. El dorsal ya no usa estas paletas: lleva el color de la capa del caballo (§3.1).
 
 **Restricciones de Uso:**
 
 1. **No usar estos colores fuera de contextos de sedas:** Los colores de las paletas no deben aplicarse a otros elementos de la UI (botones, textos, iconos, fondos).
-2. **Isolación semántica:** Cualquier uso de estos hexadecimales debe estar claramente vinculado a la representación de chaquetillas o numeración de caballos.
+2. **Isolación semántica:** Cualquier uso de estos hexadecimales debe estar claramente vinculado a la representación de chaquetillas.
 3. **Documentación obligatoria:** Si en el futuro se añaden nuevas paletas o representaciones de sedas, deben documentarse en este apartado del manual.
 
 > **Nota de mantenimiento:** Esta excepción se audita periódicamente en la auditoría de marca (#105). Cualquier extensión requiere aprobación explícita del dueño del producto y actualización de este documento.
@@ -255,7 +283,7 @@ El Gris Técnico (`#E5E5E5`) define el neutro oficial, pero para garantizar legi
 |`--color-gray-500`|#6B7280|Texto deshabilitado y muted foreground|
 |`--color-gray-700`|#374151|Texto oscuro sobre fondos claros|
 
-> **Nota de aplicación:** Estos colores NO deben usarse como colores primarios de marca. El 60-30-10 sigue aplicándose a la paleta principal (#0A1122, #C9A227, #E5E5E5). Las extensiones son soporte técnico para legibilidad y accesibilidad.
+> **Nota de aplicación:** Estos colores NO deben usarse como colores primarios de marca. El 60-30-10 sigue aplicándose a la paleta principal (#0A1122, #C9A227, #E5E5E5). Las extensiones son soporte técnico para legibilidad y accesibilidad. Describen los tokens que la app tiene hoy; en pantallas nuevas mandan los de la Marca Madre (§4.1), y estos se retiran según se migre.
 
 ---
 ## 4. Tipografía
@@ -265,7 +293,7 @@ En GalopApp, la información es nuestro activo más valioso. Por ello, nuestra t
 
 ### 4.1 Tipografía Principal: Geist
 
-Nuestra única familia tipográfica corporativa es **Geist**. Es una grotesca contemporánea de construcción rigurosamente geométrica, heredera directa de la tradición tipográfica suiza: cortes rectos, terminaciones limpias, ninguna concesión decorativa. Dicho de otro modo, está dibujada con la misma lógica con la que nosotros ordenamos los datos.
+Nuestra familia para interfaz y datos es **Geist**; la acompaña **Literata** para nombres, titulares y lectura (Marca Madre, §5.2). Geist es una grotesca contemporánea de construcción rigurosamente geométrica, heredera directa de la tradición tipográfica suiza: cortes rectos, terminaciones limpias, ninguna concesión decorativa. Dicho de otro modo, está dibujada con la misma lógica con la que nosotros ordenamos los datos.
 
 - **Por qué la usamos:** En un entorno de alta densidad de datos (cuotas, tiempos, pesos, historiales) necesitamos una fuente que mantenga una legibilidad absoluta en tamaños reducidos y pantallas móviles, sin perder su carácter corporativo y premium. Geist fue diseñada precisamente para interfaces densas: sus cifras son inconfundibles entre sí a cuerpos pequeños y disponen de espaciado tabular, de modo que las columnas de tiempos y cuotas alinean solas sin trucos de maquetación.
     
@@ -281,7 +309,7 @@ Nuestra única familia tipográfica corporativa es **Geist**. Es una grotesca co
         
     - **Geist Bold (700):** Reservada para crear impacto, establecer jerarquía y llamar a la acción.
         
-    Ningún otro peso está aprobado. La disciplina de tres pesos es lo que mantiene coherente la jerarquía en todos nuestros soportes.
+    Ningún otro peso de Geist está aprobado. La disciplina de tres pesos es lo que mantiene coherente la jerarquía en todos nuestros soportes.
     
 
 ### 4.2 Jerarquía Tipográfica y Aplicación UI
@@ -290,12 +318,12 @@ Para garantizar la consistencia en todos nuestros puntos de contacto digitales y
 
 |**Elemento**|**Tipografía & Peso**|**Aplicación Principal**|
 |---|---|---|
-|**H1 (Títulos Principales)**|Geist **Bold**|Cabeceras principales de la App, nombres de caballos VIP en fichas destacadas, portadas de documentos. (Recomendado en Azul Marino o Blanco según fondo).|
-|**H2 (Subtítulos)**|Geist **Regular** / **Bold**|Títulos de secciones internas, separación de bloques de estadísticas o módulos de pronóstico.|
+|**H1 (Títulos Principales)**|Literata **Medium**|Título de página, nombres de carreras y de caballos, también dentro de las tablas. Las portadas de documentos siguen en Geist **Bold**. (Recomendado en Azul Marino o Blanco según fondo).|
+|**H2 (Subtítulos)**|Literata **Medium**|Títulos de secciones internas, separación de bloques de estadísticas o módulos de pronóstico.|
 |**Body (Datos y Texto)**|Geist **Light**|El núcleo de la app: tablas de tiempos, cuotas, pesos, historiales de carreras y textos descriptivos. Mantiene la interfaz limpia y no satura la vista.|
 |**Labels & CTAs (Botones)**|Geist **Bold**|Botones de conversión principal (ej. "Ver Pronóstico"). Se aplica en Azul Marino sobre bloques sólidos en color Oro (#C9A227) para un contraste y llamada a la acción inmediatos.|
 
-> **Nota de Diseño:** Nunca se deben utilizar tipografías alternativas, cursivas excesivas o fuentes decorativas ("serif" tradicionales). La sofisticación de GalopApp reside en su minimalismo técnico y su extrema funcionalidad.
+> **Nota de Diseño:** Geist y Literata son las dos únicas familias. Nunca se deben utilizar otras, ni cursivas excesivas ni fuentes decorativas. La sofisticación de GalopApp reside en su minimalismo técnico y su extrema funcionalidad.
 
 ---
 ## 5. Sistema Visual y Texturas
@@ -389,7 +417,7 @@ Nuestros botones no son meros enlaces; son los gatillos para la toma de decision
 
 - **Botones Principales (CTAs - _Call to Action_):**
     
-    - Se construyen como bloques sólidos con esquinas sutilmente redondeadas (radio de 4px a 8px máximo para mantener la seriedad institucional).
+    - Se construyen como bloques sólidos con esquinas sutilmente redondeadas (radio de 4px a 8px máximo para mantener la seriedad institucional; los paneles que los contienen, 12px).
         
     - **Color:** Fondo Oro (`#C9A227`) irrenunciable.
         

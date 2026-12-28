@@ -11,9 +11,9 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
       <div
         ref={ref}
         className={cn(
-          "rounded-lg border overflow-hidden p-6", // p-6 = 24px (8pt grid)
+          "rounded-xl border overflow-hidden p-6", // p-6 = 24px (8pt grid)
           {
-            "bg-white dark:bg-navy-light border-technical dark:border-navy-light": variant === "default",
+            "bg-surface text-foreground border-border": variant === "default",
             "bg-metal text-white border-none shadow-lg": variant === "vip", // Textura metal cepillado para elementos de alto valor
           },
           className

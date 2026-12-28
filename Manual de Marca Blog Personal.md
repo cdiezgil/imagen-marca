@@ -20,12 +20,12 @@ El blog es el "diario del desarrollador". Es el lugar donde se explica la tecnol
 Aunque hereda los estilos globales, el blog tiene necesidades específicas de lectura a largo plazo:
 
 ### 3.1 Tipografía de Lectura (Reading Mode)
-- **Titulares de Artículos (H1):** *Geist Bold* en tamaño grande.
+- **Titulares de Artículos (H1):** *Literata Medium* (500) en tamaño grande (Marca Madre §5.2).
 - **Cuerpo del texto (Body):** *Literata* (400), la cara de lectura del ecosistema (Marca Madre §5.2). No Geist: leer mil palabras no es leer un dashboard. Interlínea amplia (1.65) y línea de menos de 80 caracteres.
 - **Bloques de Código (Code Snippets):** Se presentarán siempre en cajas con fondo Azul Marino Oscuro (o una variante ligeramente más clara como `#1A2235` para contrastar con el fondo) y tipografía monoespaciada (idealmente Geist Mono si está disponible, o en su defecto un *fallback* a fuentes *monospace* clásicas). Los bordes de los bloques de código pueden tener un acento sutil en Oro en el lateral izquierdo.
 
 ### 3.2 Uso de Texturas
-- **Fondo de Lectura:** Se recomienda utilizar el **Gris Técnico (`#E5E5E5`) con la Trama de Puntos (Dot Grid)** de forma muy sutil como fondo de la página, dándole el aspecto de un cuaderno de ingeniería o plano técnico, sobre el que descansan las "tarjetas" blancas o limpias que contienen el texto de los artículos.
+- **Fondo de Lectura:** Se recomienda el fondo de página del modo activo —marfil en claro, navy en oscuro (Marca Madre §4.1)— con la **Trama de Puntos (Dot Grid)** muy sutil, dándole el aspecto de un cuaderno de ingeniería o plano técnico, sobre el que descansan las tarjetas (`--surface`) que contienen el texto de los artículos.
 - **Portadas de Artículos:** Pueden utilizar el fondo **Metal Cepillado Oscuro** con el título superpuesto en Blanco y la categoría en Oro, para darle una estética muy premium a la cabecera de cada post.
 
 ## 4. Botonería y Llamadas a la Acción (CTAs)

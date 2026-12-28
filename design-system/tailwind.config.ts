@@ -12,6 +12,27 @@ const config: Config = {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
+        surface: "var(--surface)",
+        raised: "var(--raised)",
+        field: "var(--field)",
+        track: "var(--track)",
+        border: "var(--border)",
+        muted: "var(--muted)",
+        bar: "var(--bar)",
+        scale: {
+          1: "var(--scale-1)",
+          2: "var(--scale-2)",
+          3: "var(--scale-3)",
+          4: "var(--scale-4)",
+          5: "var(--scale-5)",
+        },
+        nav: {
+          DEFAULT: "var(--nav)",
+          raised: "var(--nav-raised)",
+          border: "var(--nav-border)",
+          foreground: "var(--nav-foreground)",
+          muted: "var(--nav-muted)",
+        },
         primary: {
           DEFAULT: "var(--primary)",
           foreground: "var(--primary-foreground)",
@@ -35,6 +56,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: ["var(--font-geist-sans)", "Inter", "sans-serif"],
+        serif: ["var(--font-literata)", "Literata", "Georgia", "serif"], // Nombres, títulos y lectura
         mono: ["var(--font-geist-mono)", "Roboto Mono", "monospace"],
       },
       spacing: {
@@ -46,10 +68,11 @@ const config: Config = {
         "texture-metal": "var(--texture-metal)",
       },
       borderRadius: {
-        // Redondeo sutil institucional dictado por el manual (máximo 8px)
+        // Redondeo sutil institucional dictado por el manual: hasta 8px en controles, 12px en paneles
         DEFAULT: "0.25rem", // 4px
         md: "0.375rem", // 6px
         lg: "0.5rem", // 8px
+        xl: "0.75rem", // 12px, solo paneles
       },
       keyframes: {
         shimmer: {

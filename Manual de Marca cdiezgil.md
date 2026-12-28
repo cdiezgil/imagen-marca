@@ -67,7 +67,7 @@ El color de acento. Marca **la acción, y solo la acción**: si un usuario de Ga
 
 Antes fue `#FFD700`, que era la palabra clave `gold` de CSS: un valor que viene de fábrica, no una elección. Además es amarillo al 100% de saturación —el de las señales de peligro— y sobre el navy marcaba 13,4:1 de contraste, más que el propio texto blanco, de modo que todo lo que tocaba gritaba. `#C9A227` baja a 7,8:1, que sigue pasando AAA con holgura.
 
-> **Regla del acento único:** el oro no se usa para cifras, titulares, bordes, insignias ni etiquetas. Los datos van en blanco roto con numeración tabular. Esto no es gusto: probado sobre la landing, un oro apagado a 46 px queda soso, y las mismas cifras en blanco ganan. Un acento apagado no aguanta tamaño de display, luego el acento no debe estar en tamaño de display.
+> **Regla del acento único:** el oro no se usa para cifras, titulares, bordes, insignias ni etiquetas. Los datos van en el color del texto —crema en oscuro, navy en claro— con numeración tabular. Esto no es gusto: probado sobre la landing, un oro apagado a 46 px queda soso, y las mismas cifras en blanco ganan. Un acento apagado no aguanta tamaño de display, luego el acento no debe estar en tamaño de display.
 
 #### El segundo color lo pone el dominio
 Ningún proyecto del ecosistema inventa su paleta categórica: **la saca de sus propios datos**. En GalopApp son las capas del caballo —castaño, alazán, tordo, ruano—, tierras cálidas y grises apagados que armonizan con el oro viejo en vez de pelearse con él. En Onzia serían los colores de las equipaciones. La regla viaja entre proyectos; la paleta concreta, no.
@@ -78,25 +78,54 @@ Es lo que hace que el ecosistema no se pueda copiar: exige tener los datos.
 El color de soporte para fondos neutros y texturas, permitiendo que la interfaz respire.
 - **HEX:** `#E5E5E5`
 
+### 4.1 Los dos modos
+
+La marca tiene un modo oscuro y uno claro. **Comparten estructura, letra y oro; solo cambian los colores de superficie, texto y dato.** Los valores viven en `design-system/globals.css`; si esta tabla y ese fichero discrepan, manda el fichero y hay que corregir la tabla.
+
+|**Papel**|**Token**|**Oscuro**|**Claro**|
+|---|---|---|---|
+|Fondo de página|`--background`|`#0A1122`|`#F4F1EA`|
+|Panel o tarjeta|`--surface`|`#141F38`|`#FFFFFF`|
+|Seleccionado, hover|`--raised`|`#1E2C4B`|`#EAE5D9`|
+|Campo de formulario|`--field`|`#0A1122`|`#FBFAF6`|
+|Líneas y bordes|`--border`|`#2F4068`|`#DCD5C6`|
+|Texto|`--foreground`|`#F0EBE0`|`#0A1122`|
+|Texto secundario|`--muted`|`#B4BCCB`|`#566074`|
+|Barra de dato|`--bar`|`#A9BCE0`|`#3F5686`|
+|Fondo de barra|`--track`|`#0A1122`|`#ECE7DB`|
+
+- **El oscuro es navy en tres niveles**, con texto crema en vez de blanco puro.
+- **El claro es papel marfil con tarjetas blancas**, no blanco sobre gris. El texto es el navy de la marca, no negro.
+- **La navegación principal es navy en los dos modos.** Mantiene la identidad al cambiar de modo y es el fondo sobre el que se ven el logo dorado y el sello.
+- **El oro no cambia de valor ni se usa como texto en ninguno.** Sobre blanco da 2,4:1 y no se lee; como fondo de botón con texto navy da 7,8:1 en los dos modos. El foco de teclado va en el color del texto, no en oro.
+- **Una escala gana contraste con el fondo según sube el valor:** se aclara en oscuro y se oscurece en claro (`--scale-1` a `--scale-5`).
+- **Modo por defecto: el del dispositivo**, con un selector en la cuenta (claro, oscuro, sistema). Un proyecto puede quedarse con un solo modo si su manual lo dice.
+- **Todo texto cumple al menos 4,5:1** sobre la superficie en la que va. Un color nuevo se mide en los dos modos antes de entrar.
+- **En componentes se usan tokens, nunca hexadecimales sueltos.** Un hexadecimal suelto es un sitio que no cambia de modo.
+
+Esto rige las pantallas. Los documentos impresos siguen sus plantillas.
+
 > **Regla de Ecosistema:** La regla 60-30-10 (60% fondos, 30% azul marino, 10% oro) se aplica rigurosamente en todas las interfaces de apps, tu blog personal, landing pages y tus creatividades en redes sociales.
 
 ---
 
-## 5. Tipografía: Geist para la máquina, Literata para leer
+## 5. Tipografía: Geist para la máquina, Literata para nombrar y leer
 
-Dos caras, con los papeles repartidos: **Geist es la voz de la máquina y Literata la de la lectura.**
+Dos caras, con los papeles repartidos: **Geist es la voz de la máquina; Literata, la de los nombres y la lectura.**
 
 ### 5.1 Geist — interfaz y datos
 Donde hay números, controles o navegación. Es lo que hace que las columnas cuadren al milímetro y que las librerías UI se compartan entre proyectos.
 
 - **Geist Light (300):** tablas de datos, estadísticas, dashboards.
 - **Geist Regular (400):** interfaz general, navegación, textos secundarios.
-- **Geist Bold (700):** cabeceras de producto, botones, nombres de herramientas.
+- **Geist Bold (700):** botones, cifras destacadas en tabla, nombres de herramientas.
 
 Siempre con numeración tabular (`font-variant-numeric: tabular-nums`) allí donde haya cifras en columna.
 
-### 5.2 Literata — texto largo
-El cuerpo de los artículos, en el blog de GalopApp y en el personal. **Geist deja de ser la única permitida** porque leer mil palabras no es lo mismo que leer un dashboard, y usar la misma voz para ambas cosas hace que un artículo suene a panel de control.
+### 5.2 Literata — nombres, titulares y texto largo
+**Titulares y nombres propios** van en Literata Medium (500): el título de la página, el nombre de una carrera, un caballo o un jugador, y el título de un panel. Es lo que da carácter a una pantalla de datos sin añadir adornos. En una tabla, el nombre de la fila va en Literata y el resto de columnas en Geist.
+
+**Texto corrido** en Literata Regular (400). El cuerpo de los artículos, en el blog de GalopApp y en el personal. **Geist deja de ser la única permitida** porque leer mil palabras no es lo mismo que leer un dashboard, y usar la misma voz para ambas cosas hace que un artículo suene a panel de control.
 
 Literata está diseñada para leer en pantalla y tiene tinta suficiente para aguantar sobre el navy. Eso último no es un detalle: **sobre fondo oscuro una serif de alto contraste pierde los trazos finos**, porque el texto claro sobre oscuro se adelgaza ópticamente. La serif editorial elegante de revista es justo la equivocada aquí.
 
@@ -106,7 +135,7 @@ Línea de menos de 80 caracteres, y algo más de interlínea que en una sans.
 
 ## 6. Sistema Visual y Texturas de la Casa
 
-Las texturas no son adornos; son el "lenguaje de ingeniería" gráfico que une a todos los proyectos de *cdiezgil*. Cualquier proyecto nuevo debe utilizarlas:
+Las texturas no son adornos; son el "lenguaje de ingeniería" gráfico que une a todos los proyectos de *cdiezgil*. Cualquier proyecto nuevo debe utilizarlas. Los puntos y las diagonales toman el color de `--border`, así que cambian con el modo; el metal es oscuro siempre:
 
 1. **Líneas Diagonales (Dinamismo):** Para pantallas de carga (*loaders*) y transiciones. Simbolizan el procesamiento de datos en tiempo real (ya sea calculando cuotas hípicas o actualizando puntuaciones de fútbol).
 2. **Trama de Puntos / Dot Grid (Ingeniería):** El fondo por defecto para secciones de configuración, modo lectura de artículos en el blog, o fondos de estadísticas complejas. Evoca un plano de arquitectura de software o un cuaderno técnico.
